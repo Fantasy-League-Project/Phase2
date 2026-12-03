@@ -83,3 +83,70 @@ print("\nAll rules:", scoring.get_all_rules())
 
 # 6. Test nonexistent rule
 print("\nUnknown rule:", scoring.get_rule("unknown"))
+
+
+
+from fantasy_team.team_selection import FantasyTeam
+from player_catalog.player_catalog import PlayerCatalog
+from player_catalog.sample_players import sample_players
+
+
+print("\n========== FANTASY TEAM TESTING ==========")
+
+# Create catalog
+catalog = PlayerCatalog()
+
+for player in sample_players:
+    catalog.add_player(player)
+
+# Create fantasy team
+team1 = FantasyTeam("Thunder XI", "Rahul")
+
+# Add players using PlayerCatalog
+player1 = catalog.get_player("P001")
+player2 = catalog.get_player("P002")
+player3 = catalog.get_player("P003")
+
+team1.add_player(player1)
+team1.add_player(player2)
+team1.add_player(player3)
+
+# Display team
+team1.display_team()
+
+# Check team size
+print("\nTeam Size:", team1.get_team_size())
+
+# Retrieve player
+print("\nSearching for P002:")
+player = team1.get_player_by_id("P002")
+
+if player:
+    player.display_info()
+else:
+    print("Player not found")
+
+# Test duplicate selection
+print("\nTesting duplicate selection:")
+
+try:
+    team1.add_player(player1)
+except ValueError as error:
+    print(error)
+
+# Remove player
+print("\nRemoving P003:")
+print(team1.remove_player("P003"))
+
+# Display updated team
+team1.display_team()
+
+# Test invalid player
+print("\nTesting invalid player:")
+
+try:
+    team1.add_player(catalog.get_player("P999"))
+except ValueError as error:
+    print(error)
+
+print("\n========== TESTING COMPLETED ==========")
